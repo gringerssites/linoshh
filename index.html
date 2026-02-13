@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Amour pour Lina - San Valentino</title>
+    <meta name="description" content="Un site romantique dédié à Lina Hrichi pour la Saint-Valentin, avec des messages d'amour et une interaction spéciale.">
+    <meta name="keywords" content="amour, Saint-Valentin, Lina Hrichi, Linoush, romantique">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#ff69b4",
+                        secondary: "#ffb6c1",
+                        accent: "#ff1493"
+                    },
+                    fontFamily: {
+                        'romantic': ['Dancing Script', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 2rem;
+            animation: float 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            50% { transform: translateY(-100px) rotate(180deg); opacity: 0.8; }
+            100% { transform: translateY(-200px) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-pink-100 to-red-100 font-sans">
+    <header class="bg-white bg-opacity-80 shadow-lg">
+        <div class="container mx-auto px-4 py-6 text-center">
+            <h1 class="text-4xl md:text-5xl font-romantic text-primary mb-2">Joyeuse Saint-Valentin, Lina !</h1>
+            <p class="text-lg text-gray-700">Un site plein d'amour pour toi, Linoush ❤️</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <section class="text-center mb-12">
+            <img 
+                src="WhatsApp Image 2026-02-13 at 23.33.04.jpeg"
+                alt="Image romantique représentant l'amour et la Saint-Valentin" 
+                class="w-full max-w-2xl mx-auto rounded-lg shadow-lg mb-6"
+                loading="lazy"
+            />
+            <h2 class="text-3xl md:text-4xl font-romantic text-secondary mb-4">Mon Cœur Bat pour Toi</h2>
+            <p class="text-lg text-gray-800 max-w-3xl mx-auto leading-relaxed">
+                Linoush, tu es la lumière de ma vie. 
+                À l'occasion de la Saint-Valentin, je voulais te dire combien je t'aime et combien tu comptes pour moi. 
+                Chaque instant avec toi est un trésor, et je rêve d'un avenir rempli de bonheur à tes côtés.
+            </p>
+        </section>
+
+        <section class="bg-white bg-opacity-90 rounded-lg shadow-xl p-8 max-w-md mx-auto text-center">
+            <h3 class="text-2xl font-romantic text-accent mb-6">M'aimes-tu ?</h3>
+            <div class="flex justify-center space-x-4 mb-4">
+                <button id="btnOui" class="bg-primary hover:bg-accent text-white font-bold py-3 px-6 rounded-full transition duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-accent">
+                    Oui ❤️
+                </button>
+                <button id="btnNon" class="bg-gray-300 hover:bg-gray-400 text-gray-700 font-bold py-3 px-6 rounded-full transition duration-300 focus:outline-none focus:ring-2 focus:ring-gray-400">
+                    Non
+                </button>
+            </div>
+            <p id="message" class="text-lg text-gray-600 mt-4"></p>
+        </section>
+
+        <section class="mt-12 text-center">
+            <h4 class="text-2xl font-romantic text-primary mb-4">Quelques Mots Tendres</h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white bg-opacity-80 p-6 rounded-lg shadow-md">
+                    <i class="fas fa-heart text-3xl text-accent mb-4"></i>
+                    <p class="text-gray-700">"Ton sourire illumine mes journées."</p>
+                </div>
+                <div class="bg-white bg-opacity-80 p-6 rounded-lg shadow-md">
+                    <i class="fas fa-star text-3xl text-accent mb-4"></i>
+                    <p class="text-gray-700">"Tu es mon étoile, ma raison de vivre."</p>
+                </div>
+                <div class="bg-white bg-opacity-80 p-6 rounded-lg shadow-md">
+                    <i class="fas fa-gift text-3xl text-accent mb-4"></i>
+                    <p class="text-gray-700">"Chaque moment avec toi est un cadeau."</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-4">Fait avec tout mon amour pour Lina Hrichi ❤️</p>
+            <p class="text-sm text-gray-400">Saint-Valentin 14/02/2026 - Site créé spécialement pour toi by ayhem chiboub </p>
+        </div>
+    </footer>
+
+    <script>
+        // Données définies au début
+        const messages = {
+            "oui": "Je t'aime aussi ! ❤️ Des milliers de cœurs pour toi !",
+            "non": "Oh non ! Clique sur Oui, s'il te plaît ! 😘"
+        };
+
+        // Fonction pour créer des cœurs animés
+        function createHearts() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 3000);
+                }, i * 100);
+            }
+        }
+
+        // Gestion des événements
+        document.getElementById('btnOui').addEventListener('click', function() {
+            document.getElementById('message').textContent = messages.oui;
+            createHearts();
+        });
+
+        document.getElementById('btnNon').addEventListener('click', function() {
+            document.getElementById('message').textContent = messages.non;
+        });
+
+        // Prévention du comportement par défaut pour les liens (bien qu'il n'y en ait pas ici)
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                // Ici, vous pourriez ajouter une logique de navigation JS si nécessaire
+            });
+        });
+    </script>
+</body>
+</html>
